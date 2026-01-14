@@ -1,0 +1,129 @@
+/* -----------------------------------
+   Base Styles
+   ----------------------------------- */
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --muted:#65737e;
+  --accent:#2b6cb0;
+  --accent-2:#2c7a7b;
+  --radius:10px;
+  --max-width:1000px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,#f8fbff 0%,var(--bg) 100%);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  padding:32px 16px;
+}
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* -----------------------------------
+   Header / Hero
+   ----------------------------------- */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 24px;
+  background:transparent;
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.logo{
+  width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+}
+.site-title{font-size:1.25rem;font-weight:700}
+.site-sub{font-size:0.875rem;color:var(--muted)}
+
+/* -----------------------------------
+   Layout / Main
+   ----------------------------------- */
+.main{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:24px;
+  margin-top:24px;
+}
+@media (max-width:900px){
+  .main{grid-template-columns:1fr}
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+}
+
+.card h2{margin:0 0 8px 0;font-size:1.1rem}
+.card p{margin:0 0 12px 0;color:var(--muted)}
+
+/* -----------------------------------
+   Elements
+   ----------------------------------- */
+.btn{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  border:0;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(43,108,176,0.16)}
+
+.input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6eef6;
+  background:#fbfdff;
+  font-size:0.95rem;
+}
+
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;align-items:center}
+
+.small{font-size:0.875rem;color:var(--muted)}
+
+/* -----------------------------------
+   Footer
+   ----------------------------------- */
+.footer{margin-top:32px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+/* -----------------------------------
+   Utility spacing
+   ----------------------------------- */
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.mt-20{margin-top:20px}
+
+/* -----------------------------------
+   Accessibility
+   ----------------------------------- */
+:focus{outline:3px solid rgba(43,108,176,0.18);outline-offset:3px}
+
+/* -----------------------------------
+   Micro layout tweaks
+   ----------------------------------- */
+.header .cta{display:flex;gap:8px;align-items:center}
+.sidebar .card{position:sticky;top:24px}
